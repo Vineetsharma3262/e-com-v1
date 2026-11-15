@@ -19,7 +19,7 @@ export function ShopGrid() {
 
   const visible = useMemo(() => {
     const filtered = tab === "all" ? products : products.filter((product) => product.category === tab);
-    return sortProducts(filtered, sort);
+    return sort === "featured" ? filtered : sortProducts(filtered, sort);
   }, [tab, sort]);
   const { shown, sentinel, hasMore } = useInfiniteSlice(visible.length, 12, `${tab}:${sort}`);
 

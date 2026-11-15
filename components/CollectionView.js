@@ -18,7 +18,7 @@ const filters = [
 export function CollectionView({ collection, products, count, from }) {
   const { t } = useShop();
   const [sort, setSort] = useState("featured");
-  const visible = useMemo(() => sortProducts(products, sort), [products, sort]);
+  const visible = useMemo(() => (sort === "featured" ? products : sortProducts(products, sort)), [products, sort]);
   const { shown, sentinel, hasMore } = useInfiniteSlice(visible.length, 16, `${collection.slug}:${sort}`);
   const title = t(filters.find((item) => item.slug === collection.slug)?.key || "allProducts");
 
