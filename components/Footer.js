@@ -19,6 +19,7 @@ const helpLinks = [
   ["/terms#shipping", "shippingPolicy"],
   ["/terms#returns", "returnsPolicy"],
   ["/terms#cancellation", "cancellations"],
+  ["/order-tracking", "trackOrder"],
   ["/privacy", "privacy"],
   ["/terms", "terms"],
 ];

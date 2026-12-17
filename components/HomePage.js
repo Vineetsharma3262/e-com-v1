@@ -18,7 +18,7 @@ export function HomePage() {
       <section className="bg-bg-alt">
         <div className="mx-auto grid max-w-7xl gap-4 px-4 py-4 lg:grid-cols-[1.45fr_0.7fr] lg:px-8 lg:py-6">
           <div className="relative min-h-[26rem] overflow-hidden rounded-2xl sm:min-h-[32rem]">
-            <img src="/images/hero-women.jpg" alt="Woman in a fitted ivory dress and sun hat" className="absolute inset-0 h-full w-full object-cover" />
+            <img src="/images/angles/women-suit3-12-1.jpg" alt="Woman in a red kurta and green dupatta" className="absolute inset-0 h-full w-full object-cover object-top" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
             <div className="relative flex h-full flex-col justify-end p-6 text-white sm:p-10">
               <p className="w-fit rounded-md bg-accent px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide">{t("heroBadge")}</p>
@@ -40,7 +40,7 @@ export function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             <Link href="/collections/men" className="relative min-h-40 overflow-hidden rounded-2xl">
-              <img src="/images/hero-men.jpg" alt="Man in a navy blazer and white shirt" className="absolute inset-0 h-full w-full object-cover" />
+              <img src="/images/angles/men-suit2-05-1.jpg" alt="Man in a black suit" className="absolute inset-0 h-full w-full object-cover object-[center_16%]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
               <span className="absolute bottom-4 left-4 text-lg font-extrabold text-white">{t("shopMen")}</span>
             </Link>
@@ -88,7 +88,7 @@ export function HomePage() {
             const title = t(collection.slug === "men" ? "mensClothing" : collection.slug === "women" ? "womensClothing" : collection.slug);
             return (
               <Link key={collection.slug} href={`/collections/${collection.slug}`} className="group relative min-h-64 overflow-hidden rounded-2xl">
-                <img src={collection.image} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img src={collection.image} alt="" className={`absolute inset-0 h-full w-full object-cover ${collection.focus || "object-top"} transition duration-700 group-hover:scale-105`} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-5 text-white">
                   <h3 className="text-2xl font-extrabold">{title}</h3>
@@ -108,7 +108,7 @@ export function HomePage() {
           <div className="flex flex-col justify-center p-6 sm:p-10">
             <p className="text-xs font-extrabold uppercase tracking-widest text-accent">{t("spotlightKicker")}</p>
             <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">{spotlight.name}</h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">{t("spotlightBody")}</p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">{spotlight.description}</p>
             <p className="mt-4 text-3xl font-extrabold text-accent">{formatINR(spotlight.price)}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               <button
