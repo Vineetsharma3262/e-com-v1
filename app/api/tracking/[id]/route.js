@@ -1,4 +1,5 @@
 import { jsonValue, query } from "@/lib/db";
+import { findMockTracking } from "@/lib/mock-tracking";
 
 const STEP_RULES = [
   { id: "placed", afterHours: 0 },
@@ -36,6 +37,9 @@ export async function GET(_request, { params }) {
   if (!/^[A-Za-z0-9-]{6,80}$/.test(trackingId)) {
     return Response.json({ ok: false, error: "NOT_FOUND" }, { status: 404 });
   }
+
+  const mock = findMockTracking(trackingId);
+  if (mock) return Response.json({ ok: true, tracking: mock });
 
   const result = await query(
     `SELECT id, items, payment, payment_status, created_at FROM orders WHERE id = $1`,
